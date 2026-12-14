@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Litigation Readiness Score | NML — Niti Mati Legal</title>
+    <meta name="description" content="Pre-Litigation and Due Diligence Readiness Score calculator for agreements, chronologies, financial records, and Section 65B / BSA electronic evidence.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans antialiased bg-navy-deep text-parchment selection:bg-brass/30 selection:text-parchment-light relative">
+
+    <!-- Ambient Legal Background -->
+    <div id="legal-ambient-bg" aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none">
+        <div class="absolute inset-0 legal-bg-gradient"></div>
+        <div class="absolute inset-0 grid-canvas opacity-70"></div>
+        <div class="ambient-glow-gold absolute -top-24 right-[8%] w-[36rem] h-[36rem] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.13)_0%,rgba(212,175,55,0.03)_42%,transparent_72%)]"></div>
+        <div class="ambient-glow-navy absolute -bottom-32 left-[4%] w-[42rem] h-[42rem] rounded-full bg-[radial-gradient(circle,rgba(30,52,94,0.28)_0%,rgba(11,18,32,0.08)_50%,transparent_75%)]"></div>
+        <canvas id="legalParticlesCanvas" class="absolute inset-0 w-full h-full"></canvas>
+        <div id="legalParallaxLayer" class="parallax-layer absolute inset-0">
+            <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"
+                 class="float-motif-c hidden sm:block absolute bottom-[22%] right-[14%] w-20 h-20 opacity-[0.14]">
+                <g transform="rotate(-28 48 48)">
+                    <rect x="26" y="20" width="38" height="16" rx="3" stroke="#D4AF37" stroke-width="1.8"/>
+                    <line x1="45" y1="36" x2="45" y2="76" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+                <path d="M20 78 H68" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,6,11,0.38)_0%,rgba(7,13,25,0.22)_50%,rgba(4,6,11,0.58)_100%)]"></div>
+    </div>
+
+    <!-- Regulatory Notice Ticker -->
+    <div class="relative z-50 bg-navy-deep/90 backdrop-blur-md text-parchment-light text-xs py-2.5 px-4 sm:px-6 border-b border-brass/20">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
+            <div class="flex items-center gap-2.5 text-parchment-light/85 tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-brass pulse-dot"></span>
+                <span class="font-medium">Advocates &amp; Legal Consultants • Delhi NCR &amp; Pan-India Practice</span>
+                <span class="hidden md:inline text-white/25">|</span>
+                <span class="hidden md:inline text-parchment-light/65 text-[11px]">Strict Fidelity to Judicial Ethics &amp; Constitutional Principles</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button type="button" onclick="openModal('bciModal')" class="text-brass-light hover:text-white underline underline-offset-4 transition-colors font-medium text-[11px] sm:text-xs">
+                    BCI Rule 36 Compliance Notice
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Luxury Navigation -->
+    <header class="sticky top-0 z-40 bg-[#060B15]/80 backdrop-blur-xl border-b border-brass/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24">
+                <a href="index.html" class="flex items-center gap-3.5 group focus:outline-none" aria-label="NML Niti Mati Legal Home">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <polygon points="60,8 112,98 8,98" stroke="#D4AF37" stroke-width="2.2" fill="#081020"/>
+                            <line x1="60" y1="34" x2="60" y2="85" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M57 34 C57 30, 60 27, 60 27 C60 27, 63 30, 63 34 Z" fill="#D4AF37"/>
+                            <ellipse cx="60" cy="85" rx="7" ry="1.8" stroke="#D4AF37" stroke-width="1.6" fill="#081020"/>
+                            <path d="M49 88.5 H71" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M39 47 Q50 42 60 44 Q70 42 81 47" stroke="#D4AF37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <circle cx="60" cy="44" r="2.2" fill="#D4AF37"/>
+                            <line x1="39" y1="47" x2="31" y2="71" stroke="#D4AF37" stroke-width="1.3"/>
+                            <line x1="39" y1="47" x2="47" y2="71" stroke="#D4AF37" stroke-width="1.3"/>
+                            <path d="M30 71 H48 C48 75.5 44 77.5 39 77.5 C34 77.5 30 75.5 30 71 Z" stroke="#D4AF37" stroke-width="1.6" fill="#0B1220"/>
+                            <line x1="81" y1="47" x2="73" y2="71" stroke="#D4AF37" stroke-width="1.3"/>
+                            <line x1="81" y1="47" x2="89" y2="71" stroke="#D4AF37" stroke-width="1.3"/>
+                            <path d="M72 71 H90 C90 75.5 86 77.5 81 77.5 C76 77.5 72 75.5 72 71 Z" stroke="#D4AF37" stroke-width="1.6" fill="#0B1220"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-[0.16em] text-parchment-light leading-none">NML</span>
+                        <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.28em] text-brass-light uppercase mt-1">Niti Mati Legal</span>
+                    </div>
+                </a>
+
+                <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-parchment/80">
+                    <a href="index.html" class="hover:text-brass transition-colors py-2">Home</a>
+                    <a href="triage.html" class="hover:text-brass transition-colors py-2 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+                        <span>Matter Triage</span>
+                    </a>
+                    <a href="practice-areas.html" class="hover:text-brass transition-colors py-2">Practice Explorer</a>
+                    <a href="readiness.html" aria-current="page" class="nav-link-active py-2">Readiness</a>
+                    <a href="philosophy.html" class="hover:text-brass transition-colors py-2">Philosophy</a>
+                    <a href="engagement.html" class="hover:text-brass transition-colors py-2">Engagement</a>
+                    <a href="contact.html" class="hover:text-brass transition-colors py-2">Chambers</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="triage.html" class="hidden sm:inline-flex items-center gap-2 bg-brass hover:bg-brass-light text-navy-deep font-semibold text-xs sm:text-sm px-5 py-3 rounded transition-all duration-300 shadow-luxury hover:shadow-brass-glow border border-brass">
+                        <span>Check Matter Scope</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2.5 rounded border border-brass/30 text-parchment hover:bg-white/10 focus:outline-none" aria-label="Toggle Navigation">
+                        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden lg:hidden legal-glass-elevated border-t border-brass/20 px-5 pt-4 pb-6 space-y-2.5 shadow-2xl">
+            <a href="index.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">Home Overview</a>
+            <a href="triage.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">✦ Interactive Matter Triage</a>
+            <a href="practice-areas.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">Practice Area Explorer</a>
+            <a href="readiness.html" class="block py-2 text-sm font-semibold text-brass-light">Litigation Readiness Checker</a>
+            <a href="philosophy.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">Philosophy &amp; Ethos</a>
+            <a href="engagement.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">Engagement &amp; Perspectives</a>
+            <a href="contact.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">Chambers &amp; Appointment</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="readiness" class="py-16 sm:py-24 relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <nav aria-label="Breadcrumb" class="mb-8 text-xs text-parchment/60 flex items-center gap-2">
+                    <a href="index.html" class="hover:text-brass-light transition-colors">Home</a>
+                    <span>/</span>
+                    <span class="text-brass-light font-semibold">Litigation Readiness Checker</span>
+                </nav>
+
+                <div class="max-w-4xl mx-auto legal-glass-elevated rounded-2xl shadow-luxury p-8 sm:p-10">
+                    <div class="text-center space-y-2 mb-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brass">Self-Assessment Tool</span>
+                        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-light">Pre-Litigation &amp; Due Diligence Readiness Score</h1>
+                        <p class="text-xs sm:text-sm text-parchment/75">
+                            Tick the elements you currently possess. Calculate your readiness before initiating statutory notices or court petitions:
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <label class="flex items-start gap-3 p-3.5 rounded-lg border border-brass/20 hover:border-brass bg-navy-deep/65 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="calculateReadiness()" class="readiness-check mt-1 accent-[#D4AF37]">
+                            <span class="text-xs sm:text-sm text-parchment-light font-medium">Executed Agreement / Purchase Order / Letter of Intent</span>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3.5 rounded-lg border border-brass/20 hover:border-brass bg-navy-deep/65 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="calculateReadiness()" class="readiness-check mt-1 accent-[#D4AF37]">
+                            <span class="text-xs sm:text-sm text-parchment-light font-medium">Written Chronology of Events &amp; Date Log</span>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3.5 rounded-lg border border-brass/20 hover:border-brass bg-navy-deep/65 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="calculateReadiness()" class="readiness-check mt-1 accent-[#D4AF37]">
+                            <span class="text-xs sm:text-sm text-parchment-light font-medium">Bank Statements / Invoices / Proof of Consideration</span>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3.5 rounded-lg border border-brass/20 hover:border-brass bg-navy-deep/65 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="calculateReadiness()" class="readiness-check mt-1 accent-[#D4AF37]">
+                            <span class="text-xs sm:text-sm text-parchment-light font-medium">Email Communications &amp; Written Demands for Performance</span>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3.5 rounded-lg border border-brass/20 hover:border-brass bg-navy-deep/65 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="calculateReadiness()" class="readiness-check mt-1 accent-[#D4AF37]">
+                            <span class="text-xs sm:text-sm text-parchment-light font-medium">Certificate under Section 65B (Indian Evidence Act / BSA) for Electronic Records</span>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3.5 rounded-lg border border-brass/20 hover:border-brass bg-navy-deep/65 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="calculateReadiness()" class="readiness-check mt-1 accent-[#D4AF37]">
+                            <span class="text-xs sm:text-sm text-parchment-light font-medium">Dispute Resolution / Arbitration Clause Identification</span>
+                        </label>
+                    </div>
+
+                    <!-- Progress Meter & Result -->
+                    <div class="p-6 rounded-xl bg-navy-deep/75 border border-brass/35 space-y-4">
+                        <div class="w-full h-2 rounded-full bg-navy overflow-hidden border border-brass/20">
+                            <div id="readinessProgressBar" class="h-full bg-brass transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                            <div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-parchment-light">Your Documentation Preparedness:</span>
+                                    <span id="readinessScore" class="font-serif text-2xl font-bold text-brass">0%</span>
+                                </div>
+                                <p id="readinessCommentary" class="text-xs text-parchment/75 mt-1">
+                                    Select the items you have ready above to see your initial legal readiness status.
+                                </p>
+                            </div>
+                            <button type="button" onclick="transferReadinessToConsultation()" class="w-full sm:w-auto px-6 py-3 rounded bg-brass hover:bg-brass-light text-navy-deep text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors">
+                                Request Document Vetting →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pre-Consultation Guidance Notes -->
+                <div class="max-w-4xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="legal-glass p-6 rounded-xl space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-brass-light">Evidentiary Value</div>
+                        <h2 class="font-serif text-lg font-bold text-parchment-light">Electronic Records (Sec 65B / BSA)</h2>
+                        <p class="text-xs text-parchment/70 leading-relaxed">
+                            Preserve original email headers, WhatsApp exports, and server logs unaltered to support statutory admissibility certificates.
+                        </p>
+                    </div>
+                    <div class="legal-glass p-6 rounded-xl space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-brass-light">Limitation Audit</div>
+                        <h2 class="font-serif text-lg font-bold text-parchment-light">Chronology &amp; Acknowledgments</h2>
+                        <p class="text-xs text-parchment/70 leading-relaxed">
+                            Accurate dates of default, part-payments, and written acknowledgments determine statutory limitation under the Limitation Act, 1963.
+                        </p>
+                    </div>
+                    <div class="legal-glass p-6 rounded-xl space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-brass-light">Forum Selection</div>
+                        <h2 class="font-serif text-lg font-bold text-parchment-light">Jurisdiction &amp; Arbitration Clauses</h2>
+                        <p class="text-xs text-parchment/70 leading-relaxed">
+                            Identifying seat, venue, and exclusive court clauses prevents threshold jurisdictional objections before Civil Courts or Tribunals.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-navy-deep/90 backdrop-blur-xl text-parchment-light pt-16 pb-12 border-t border-brass/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 flex-shrink-0">
+                            <svg viewBox="0 0 120 110" fill="none" class="w-full h-full">
+                                <polygon points="60,8 112,98 8,98" stroke="#D4AF37" stroke-width="2.2" fill="#070D19"/>
+                                <line x1="60" y1="34" x2="60" y2="85" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M57 34 C57 30, 60 27, 60 27 C60 27, 63 30, 63 34 Z" fill="#D4AF37"/>
+                                <ellipse cx="60" cy="85" rx="7" ry="1.8" stroke="#D4AF37" stroke-width="1.6" fill="#070D19"/>
+                                <path d="M49 88.5 H71" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M39 47 Q50 42 60 44 Q70 42 81 47" stroke="#D4AF37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <circle cx="60" cy="44" r="2.2" fill="#D4AF37"/>
+                                <line x1="39" y1="47" x2="31" y2="71" stroke="#D4AF37" stroke-width="1.3"/>
+                                <line x1="39" y1="47" x2="47" y2="71" stroke="#D4AF37" stroke-width="1.3"/>
+                                <path d="M30 71 H48 C48 75.5 44 77.5 39 77.5 C34 77.5 30 75.5 30 71 Z" stroke="#D4AF37" stroke-width="1.6" fill="#0B1220"/>
+                                <line x1="81" y1="47" x2="73" y2="71" stroke="#D4AF37" stroke-width="1.3"/>
+                                <line x1="81" y1="47" x2="89" y2="71" stroke="#D4AF37" stroke-width="1.3"/>
+                                <path d="M72 71 H90 C90 75.5 86 77.5 81 77.5 C76 77.5 72 75.5 72 71 Z" stroke="#D4AF37" stroke-width="1.6" fill="#0B1220"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl font-bold tracking-[0.16em] text-parchment-light">NML</div>
+                            <div class="text-[9px] font-bold tracking-[0.28em] text-brass-light uppercase">Niti Mati Legal</div>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-parchment/70 leading-relaxed max-w-sm">
+                        Principled counsel and strategic litigation for enterprises and private individuals across Indian judicial and arbitral forums.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-brass-light">Pages</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-parchment/75">
+                        <li><a href="index.html" class="hover:text-brass-light transition-colors">Home</a></li>
+                        <li><a href="philosophy.html" class="hover:text-brass-light transition-colors">Philosophy</a></li>
+                        <li><a href="triage.html" class="hover:text-brass-light transition-colors">Matter Triage</a></li>
+                        <li><a href="readiness.html" class="hover:text-brass-light transition-colors">Readiness Checker</a></li>
+                        <li><a href="engagement.html" class="hover:text-brass-light transition-colors">Engagement</a></li>
+                        <li><a href="contact.html" class="hover:text-brass-light transition-colors">Chambers</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-brass-light">Core Domains</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-parchment/75">
+                        <li><a href="practice-areas.html?domain=corporate" class="hover:text-brass-light transition-colors">Corporate Advisory</a></li>
+                        <li><a href="practice-areas.html?domain=litigation" class="hover:text-brass-light transition-colors">Commercial Litigation</a></li>
+                        <li><a href="practice-areas.html?domain=arbitration" class="hover:text-brass-light transition-colors">Domestic Arbitration</a></li>
+                        <li><a href="practice-areas.html?domain=realestate" class="hover:text-brass-light transition-colors">Real Estate &amp; RERA</a></li>
+                        <li><a href="practice-areas.html?domain=succession" class="hover:text-brass-light transition-colors">Testamentary Law</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-brass-light">Bar Council of India Rule 36</h4>
+                    <p class="text-xs text-parchment/65 leading-relaxed">
+                        This website contains general information for voluntary reference only and does not constitute advertisement, personal communication, or formal legal advice.
+                    </p>
+                    <button type="button" onclick="openModal('bciModal')" class="text-xs font-semibold text-brass-light hover:text-white underline underline-offset-4">
+                        View Full Disclaimer Terms →
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-parchment/55">
+                <div>© 2026 NML — Niti Mati Legal. All Rights Reserved.</div>
+                <div class="flex items-center gap-6">
+                    <button type="button" onclick="openModal('bciModal')" class="hover:text-brass-light">BCI Compliance</button>
+                    <span>Privacy &amp; Confidentiality</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BCI Modal -->
+    <div id="bciModal" role="dialog" aria-modal="true" aria-labelledby="bciModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-deep/85 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="legal-glass-elevated w-full max-w-xl rounded-2xl border border-brass/50 shadow-2xl overflow-hidden my-8">
+            <div class="bg-navy-deep/90 text-parchment-light px-6 py-5 border-b border-brass/30 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-brass-light">Regulatory Compliance Notice</span>
+                    <h3 id="bciModalTitle" class="font-serif text-2xl font-bold">Bar Council of India Disclaimer</h3>
+                </div>
+                <button type="button" onclick="closeModal('bciModal')" aria-label="Close disclaimer" class="text-parchment-light/60 hover:text-white p-1">✕</button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4 text-xs sm:text-sm text-parchment/85 leading-relaxed">
+                <p>Under the rules of the <strong>Bar Council of India (Rule 36)</strong>, advocates and legal practitioners are restricted from soliciting work or advertising in any media. By proceeding on this portal, the user voluntarily acknowledges:</p>
+                <ul class="list-disc pl-5 space-y-2 text-xs text-parchment/75">
+                    <li>There has been no advertisement, solicitation, invitation, or inducement from <strong>NML — Niti Mati Legal</strong> or its partners.</li>
+                    <li>The visitor accesses this portal solely to gain informational knowledge for personal reference.</li>
+                    <li>No transmission of data creates an advocate-client relationship until formal engagement terms and conflict checks are fulfilled.</li>
+                    <li>Materials provided herein should not be relied upon as formal legal counsel.</li>
+                </ul>
+                <div class="pt-4 flex justify-end">
+                    <button type="button" onclick="closeModal('bciModal')" class="px-6 py-2.5 rounded bg-brass text-navy-deep hover:bg-brass-light font-semibold text-xs transition-colors">I Acknowledge &amp; Agree</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
