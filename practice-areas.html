@@ -84,10 +84,6 @@
 
                 <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-parchment/80">
                     <a href="index.html" class="hover:text-brass transition-colors py-2">Home</a>
-                    <a href="triage.html" class="hover:text-brass transition-colors py-2 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
-                        <span>Matter Triage</span>
-                    </a>
                     <a href="practice-areas.html" aria-current="page" class="nav-link-active py-2">Practice Explorer</a>
                     <a href="readiness.html" class="hover:text-brass transition-colors py-2">Readiness</a>
                     <a href="philosophy.html" class="hover:text-brass transition-colors py-2">Philosophy</a>
@@ -96,10 +92,6 @@
                 </nav>
 
                 <div class="flex items-center gap-3">
-                    <a href="triage.html" class="hidden sm:inline-flex items-center gap-2 bg-brass hover:bg-brass-light text-navy-deep font-semibold text-xs sm:text-sm px-5 py-3 rounded transition-all duration-300 shadow-luxury hover:shadow-brass-glow border border-brass">
-                        <span>Check Matter Scope</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
                     <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2.5 rounded border border-brass/30 text-parchment hover:bg-white/10 focus:outline-none" aria-label="Toggle Navigation">
                         <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
                         <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -110,7 +102,6 @@
 
         <div id="mobileMenu" class="hidden lg:hidden legal-glass-elevated border-t border-brass/20 px-5 pt-4 pb-6 space-y-2.5 shadow-2xl">
             <a href="index.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">Home Overview</a>
-            <a href="triage.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">✦ Interactive Matter Triage</a>
             <a href="practice-areas.html" class="block py-2 text-sm font-semibold text-brass-light">Practice Area Explorer</a>
             <a href="readiness.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">Litigation Readiness Checker</a>
             <a href="philosophy.html" class="block py-2 text-sm font-medium text-parchment hover:text-brass-light">Philosophy &amp; Ethos</a>
@@ -245,6 +236,132 @@
                 </div>
             </div>
         </section>
+
+        <section id="complete-services" class="py-16 sm:py-24 relative z-10 border-t border-brass/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="legal-glass-elevated rounded-2xl border border-brass/30 p-6 sm:p-10 shadow-luxury-lg">
+                    <div class="max-w-4xl mb-8">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-brass mb-2">
+                            <span class="w-6 h-px bg-brass"></span>
+                            <span>Service Portfolio</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-light">
+                            Complete Services
+                        </h2>
+                        <p class="text-sm sm:text-base text-parchment/80 leading-relaxed mt-3">
+                            We are Chartered Accountants &amp; Advocates having experience in serving clients from various industries, such as Pharmaceuticals, Retail &amp; Wholesale Trading, IT, Hospitals, Schools etc. We provide full range services but not limited to:
+                        </p>
+                    </div>
+
+                    <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 text-sm text-parchment/85">
+                        <li data-service-name="Bookkeeping and Accounting." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">1.</span>
+                            <span>Bookkeeping and Accounting.</span>
+                        </li>
+                        <li data-service-name="Goods and Services Tax Return Filing (GST Return)." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">2.</span>
+                            <span>Goods and Services Tax Return Filing (GST Return).</span>
+                        </li>
+                        <li data-service-name="Income Tax Return filing (ITR)." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">3.</span>
+                            <span>Income Tax Return filing (ITR).</span>
+                        </li>
+                        <li data-service-name="Statutory Audits." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">4.</span>
+                            <span>Statutory Audits.</span>
+                        </li>
+                        <li data-service-name="Income Tax Audits." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">5.</span>
+                            <span>Income Tax Audits.</span>
+                        </li>
+                        <li data-service-name="GST Audits." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">6.</span>
+                            <span>GST Audits.</span>
+                        </li>
+                        <li data-service-name="TDS Return Filing." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">7.</span>
+                            <span>TDS Return Filing.</span>
+                        </li>
+                        <li data-service-name="Income Tax Assessment and GST Assessment." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">8.</span>
+                            <span>Income Tax Assessment and GST Assessment.</span>
+                        </li>
+                        <li data-service-name="Appeal before Appellate authority (GST) and GST Appellate Tribunal." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">9.</span>
+                            <span>Appeal before Appellate authority (GST) and GST Appellate Tribunal.</span>
+                        </li>
+                        <li data-service-name="Company Incorporation and LLP formation." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">10.</span>
+                            <span>Company Incorporation and LLP formation.</span>
+                        </li>
+                        <li data-service-name="Assistance in winding up / striking off the name from Registrar of companies (ROC)." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">11.</span>
+                            <span>Assistance in winding up / striking off the name from Registrar of companies (ROC).</span>
+                        </li>
+                        <li data-service-name="Preparation and filing of various forms with the Registrar of companies." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">12.</span>
+                            <span>Preparation and filing of various forms with the Registrar of companies.</span>
+                        </li>
+                        <li data-service-name="Appeal before commissioner of Income Tax (Appeals) and Income Tax Appellate Tribunal." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">13.</span>
+                            <span>Appeal before commissioner of Income Tax (Appeals) and Income Tax Appellate Tribunal.</span>
+                        </li>
+                        <li data-service-name="Certification." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">14.</span>
+                            <span>Certification.</span>
+                        </li>
+                        <li data-service-name="Tax Planning." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">15.</span>
+                            <span>Tax Planning.</span>
+                        </li>
+                        <li data-service-name="All type of contracts, agreements &amp; compliances." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">16.</span>
+                            <span>All type of contracts, agreements &amp; compliances.</span>
+                        </li>
+                        <li data-service-name="Other ancillary works, legal &amp; paralegal services." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">17.</span>
+                            <span>Other ancillary works, legal &amp; paralegal services.</span>
+                        </li>
+                        <li data-service-name="Business support services agreement (BSA)." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">18.</span>
+                            <span>Business support services agreement (BSA).</span>
+                        </li>
+                        <li data-service-name="Letter of Engagement (LOE)." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">19.</span>
+                            <span>Letter of Engagement (LOE).</span>
+                        </li>
+                        <li data-service-name="Leave &amp; License Agreements." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">20.</span>
+                            <span>Leave &amp; License Agreements.</span>
+                        </li>
+                        <li data-service-name="All Type of Legal Cases in Courts." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">21.</span>
+                            <span>All Type of Legal Cases in Courts.</span>
+                        </li>
+                        <li data-service-name="All Type of Legal Cases in Tribunals." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">22.</span>
+                            <span>All Type of Legal Cases in Tribunals.</span>
+                        </li>
+                        <li data-service-name="Market Research Reports (Business Related)." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">23.</span>
+                            <span>Market Research Reports (Business Related).</span>
+                        </li>
+                        <li data-service-name="Food Licenses and Registrations." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">24.</span>
+                            <span>Food Licenses and Registrations.</span>
+                        </li>
+                        <li data-service-name="Drugs &amp; Cosmetics Licenses and Registrations." class="flex items-start gap-3 border-b border-brass/15 pb-3">
+                            <span class="text-brass font-bold">25.</span>
+                            <span>Drugs &amp; Cosmetics Licenses and Registrations.</span>
+                        </li>
+                    </ol>
+
+                    <p class="text-sm text-brass-light font-semibold mt-8">
+                        We provide our services at reasonable prices.
+                    </p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -285,7 +402,6 @@
                     <ul class="space-y-2 text-xs sm:text-sm text-parchment/75">
                         <li><a href="index.html" class="hover:text-brass-light transition-colors">Home</a></li>
                         <li><a href="philosophy.html" class="hover:text-brass-light transition-colors">Philosophy</a></li>
-                        <li><a href="triage.html" class="hover:text-brass-light transition-colors">Matter Triage</a></li>
                         <li><a href="readiness.html" class="hover:text-brass-light transition-colors">Readiness Checker</a></li>
                         <li><a href="engagement.html" class="hover:text-brass-light transition-colors">Engagement</a></li>
                         <li><a href="contact.html" class="hover:text-brass-light transition-colors">Chambers</a></li>
