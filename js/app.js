@@ -661,10 +661,10 @@ function initConsultationPopupNotice() {
 
             <div class="space-y-1">
                 <div class="font-serif text-xl sm:text-2xl font-bold text-parchment-light leading-snug">
-                    Phone / WhatsApp <span class="text-brass-light font-semibold">Consultation — All Days 9 AM–7 PM</span>
+                    Phone / WhatsApp <span class="text-brass-light font-semibold">Consultations Seven Days a Week, 9 AM–7 PM</span>
                 </div>
                 <p class="text-[11px] sm:text-xs text-parchment/75 leading-relaxed">
-                    Message Niti Mati Legal on WhatsApp at 8860596613. Booking/payment confirmation is manual by UPI / QR where applicable.
+                    Write to Niti Mati Legal on WhatsApp at 8860596613 to request an appointment. Where a fee applies, payment is confirmed personally via UPI or QR.
                 </p>
             </div>
 
