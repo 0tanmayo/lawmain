@@ -112,7 +112,7 @@ function runTriage() {
     data.steps.forEach(step => {
         const li = document.createElement('li');
         li.className = 'flex items-start gap-2';
-        li.innerHTML = `<span class="text-brass font-bold">✓</span><span>${step}</span>`;
+        const m=document.createElement('span');m.className='text-brass font-bold';m.textContent='✓';const t=document.createElement('span');t.textContent=step;li.append(m,t);
         stepsEl.appendChild(li);
     });
 
@@ -121,7 +121,7 @@ function runTriage() {
     data.docs.forEach(doc => {
         const li = document.createElement('li');
         li.className = 'flex items-start gap-2';
-        li.innerHTML = `<span class="text-brass-light font-bold">📄</span><span>${doc}</span>`;
+        const m=document.createElement('span');m.className='text-brass-light font-bold';m.textContent='📄';const t=document.createElement('span');t.textContent=doc;li.append(m,t);
         docsEl.appendChild(li);
     });
 }
@@ -283,7 +283,7 @@ function selectPractice(key, btnEl) {
     item.deliverables.forEach(d => {
         const li = document.createElement('li');
         li.className = 'flex items-start gap-2.5';
-        li.innerHTML = `<span class="text-brass font-bold">✓</span><span>${d}</span>`;
+        const m=document.createElement('span');m.className='text-brass font-bold';m.textContent='✓';const t=document.createElement('span');t.textContent=d;li.append(m,t);
         delEl.appendChild(li);
     });
 
@@ -473,7 +473,7 @@ function prefillConsultationForm() {
     }
 
     if (brief && formSummary) {
-        formSummary.value = brief;
+        formSummary.value = String(brief).slice(0, 2000);
         const notice = document.getElementById('prefillNotice');
         if (notice) notice.classList.remove('hidden');
     }
@@ -487,20 +487,36 @@ function prefillConsultationForm() {
 }
 
 // 6. FORM HANDLERS
+let formSubmitting = false;
 function handleFormSubmit(e) {
     e.preventDefault();
+    if (formSubmitting) return;
     const success = document.getElementById('formSuccessMessage');
     if (!success) return;
-
-    const name = document.getElementById('formName')?.value?.trim() || 'Client';
+    const phoneEl = document.getElementById('formPhone');
+    const digits = (phoneEl?.value || '').replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 13) {
+        phoneEl?.setCustomValidity('Please enter a valid phone number.');
+        phoneEl?.reportValidity();
+        phoneEl?.setCustomValidity('');
+        return;
+    }
+    formSubmitting = true;
+    setTimeout(() => { formSubmitting = false; }, 3000);
+    const name = (document.getElementById('formName')?.value?.trim() || 'Client').slice(0, 80);
+    const email = (document.getElementById('formEmail')?.value?.trim() || '').slice(0, 120);
+    const summary = (document.getElementById('formSummary')?.value?.trim() || '').slice(0, 2000);
     const practiceSelect = document.getElementById('formPractice');
     const domain = practiceSelect ? practiceSelect.options[practiceSelect.selectedIndex].text : '';
-
     const detailEl = document.getElementById('formSuccessDetails');
     if (detailEl) {
-        detailEl.textContent = `Logged for ${name} • ${domain} • ${chosenMode} • ${chosenSlot}.`;
+        detailEl.textContent = `Prepared for ${name} • ${domain} • ${chosenMode} • ${chosenSlot}.`;
     }
-
+    const waLink = document.getElementById('formWhatsAppLink');
+    if (waLink) {
+        const text = `Hello Niti Mati Legal, I would like a consultation.\nName: ${name}\nPhone: ${phoneEl.value.trim()}\nEmail: ${email}\nService: ${domain}\nMode: ${chosenMode}\nPreferred slot: ${chosenSlot}\nMatter: ${summary}`;
+        waLink.href = `https://wa.me/918860596613?text=${encodeURIComponent(text)}`;
+    }
     success.classList.remove('hidden');
     success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
@@ -567,7 +583,7 @@ function openPerspectiveModal(key) {
         article.points.forEach(pt => {
             const li = document.createElement('li');
             li.className = 'flex items-start gap-2.5';
-            li.innerHTML = `<span class="text-brass font-bold">§</span><span>${pt}</span>`;
+            const m=document.createElement('span');m.className='text-brass font-bold';m.textContent='§';const t=document.createElement('span');t.textContent=pt;li.append(m,t);
             pointsEl.appendChild(li);
         });
     }
@@ -617,7 +633,7 @@ function toggleMobileMenu() {
 }
 
 window.addEventListener('click', (e) => {
-    ['bciModal', 'consultModal', 'perspectiveModal'].forEach(id => {
+    ['bciModal', 'consultModal', 'perspectiveModal', 'privacyModal', 'termsModal'].forEach(id => {
         const m = document.getElementById(id);
         if (m && e.target === m) closeModal(id);
     });
@@ -625,7 +641,7 @@ window.addEventListener('click', (e) => {
 
 window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-        ['bciModal', 'consultModal', 'perspectiveModal'].forEach(id => {
+        ['bciModal', 'consultModal', 'perspectiveModal', 'privacyModal', 'termsModal'].forEach(id => {
             const m = document.getElementById(id);
             if (m && !m.classList.contains('hidden')) closeModal(id);
         });

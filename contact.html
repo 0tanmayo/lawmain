@@ -6,6 +6,19 @@
     <title>Chambers &amp; Consultation | NML — Niti Mati Legal</title>
     <meta name="description" content="Phone / WhatsApp consultation with Niti Mati Legal, all days 9:00 AM–7:00 PM, subject to preliminary conflict check.">
 
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a1628">
+    <link rel="canonical" href="https://lawmain-kappa.vercel.app/contact.html">
+    <link rel="icon" type="image/jpeg" href="assets/nml_logo.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niti Mati Legal">
+    <meta property="og:title" content="Chambers &amp; Consultation | NML — Niti Mati Legal">
+    <meta property="og:description" content="Contact Niti Mati Legal, Nehru Vihar, Delhi-110094. Phone / WhatsApp consultation all days 9 AM-7 PM: 8860596613.">
+    <meta property="og:url" content="https://lawmain-kappa.vercel.app/contact.html">
+    <meta property="og:image" content="https://lawmain-kappa.vercel.app/assets/nml_logo.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Chambers &amp; Consultation | NML — Niti Mati Legal">
+    <meta name="twitter:description" content="Contact Niti Mati Legal, Nehru Vihar, Delhi-110094. Phone / WhatsApp consultation all days 9 AM-7 PM: 8860596613.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -163,18 +176,18 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="formName" class="block text-xs font-bold uppercase tracking-wider text-brass-light mb-1.5">Full Name *</label>
-                                        <input type="text" id="formName" required autocomplete="name" placeholder="Rajesh Sharma" class="w-full px-4 py-3 rounded-lg bg-navy-deep/75 border border-brass/25 text-sm text-parchment-light placeholder:text-parchment/40 focus:outline-none focus:border-brass">
+                                        <input type="text" id="formName" required maxlength="80" autocomplete="name" placeholder="Rajesh Sharma" class="w-full px-4 py-3 rounded-lg bg-navy-deep/75 border border-brass/25 text-sm text-parchment-light placeholder:text-parchment/40 focus:outline-none focus:border-brass">
                                     </div>
                                     <div>
                                         <label for="formPhone" class="block text-xs font-bold uppercase tracking-wider text-brass-light mb-1.5">Phone / WhatsApp *</label>
-                                        <input type="tel" id="formPhone" required autocomplete="tel" placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-lg bg-navy-deep/75 border border-brass/25 text-sm text-parchment-light placeholder:text-parchment/40 focus:outline-none focus:border-brass">
+                                        <input type="tel" id="formPhone" required maxlength="15" inputmode="tel" pattern="[+0-9][0-9 \-]{9,14}" title="Enter a valid phone number" autocomplete="tel" placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-lg bg-navy-deep/75 border border-brass/25 text-sm text-parchment-light placeholder:text-parchment/40 focus:outline-none focus:border-brass">
                                     </div>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="formEmail" class="block text-xs font-bold uppercase tracking-wider text-brass-light mb-1.5">Email Address *</label>
-                                        <input type="email" id="formEmail" required autocomplete="email" placeholder="name@domain.com" class="w-full px-4 py-3 rounded-lg bg-navy-deep/75 border border-brass/25 text-sm text-parchment-light placeholder:text-parchment/40 focus:outline-none focus:border-brass">
+                                        <input type="email" id="formEmail" required maxlength="120" autocomplete="email" placeholder="name@domain.com" class="w-full px-4 py-3 rounded-lg bg-navy-deep/75 border border-brass/25 text-sm text-parchment-light placeholder:text-parchment/40 focus:outline-none focus:border-brass">
                                     </div>
                                     <div>
                                         <label for="formPractice" class="block text-xs font-bold uppercase tracking-wider text-brass-light mb-1.5">Practice Domain *</label>
@@ -220,7 +233,7 @@
 
                                 <div>
                                     <label for="formSummary" class="block text-xs font-bold uppercase tracking-wider text-brass-light mb-1.5">Preliminary Brief Summary *</label>
-                                    <textarea id="formSummary" rows="4" required placeholder="Describe your matter type, court forum, or key timeline..." class="w-full px-4 py-3 rounded-lg bg-navy-deep/75 border border-brass/25 text-sm text-parchment-light placeholder:text-parchment/40 focus:outline-none focus:border-brass"></textarea>
+                                    <textarea id="formSummary" rows="4" required maxlength="2000" placeholder="Describe your matter type, court forum, or key timeline..." class="w-full px-4 py-3 rounded-lg bg-navy-deep/75 border border-brass/25 text-sm text-parchment-light placeholder:text-parchment/40 focus:outline-none focus:border-brass"></textarea>
                                 </div>
 
                                 <div class="flex items-start gap-2.5">
@@ -235,9 +248,9 @@
                                 </button>
 
                                 <div id="formSuccessMessage" role="status" class="hidden p-4 rounded-lg bg-emerald-900/90 text-emerald-100 text-xs leading-relaxed border border-emerald-500 space-y-1">
-                                    <div><strong>Consultation Request Recorded:</strong> Thank you. Your appointment request and inquiry have been recorded.</div>
+                                    <div><strong>Almost done — your request is prepared, not sent yet.</strong> Tap the WhatsApp button below to send it to us; we confirm manually, including UPI / QR payment confirmation where applicable.</div>
                                     <div id="formSuccessDetails" class="text-emerald-200/90"></div>
-                                    <div class="text-emerald-200/75">Please also message us on WhatsApp at 8860596613 so we can confirm manually, including UPI / QR payment confirmation where applicable.</div>
+                                    <div><a id="formWhatsAppLink" href="https://wa.me/918860596613" target="_blank" rel="noopener" class="inline-flex mt-1 px-4 py-2 rounded-lg bg-emerald-500 text-white font-bold">Send via WhatsApp to 8860596613</a></div><div class="text-emerald-200/75">If WhatsApp does not open, please message us manually on 8860596613.</div>
                                 </div>
                             </form>
                         </div>
@@ -320,6 +333,7 @@
                 <div class="flex items-center gap-6">
                     <button type="button" onclick="openModal('bciModal')" class="hover:text-brass-light">BCI Compliance</button>
                     <button type="button" onclick="openModal('privacyModal')" class="hover:text-brass-light">Privacy Policy</button>
+                    <button type="button" onclick="openModal('termsModal')" class="hover:text-brass-light">Terms of Use</button>
                 </div>
             </div>
         </div>
@@ -350,7 +364,9 @@
         </div>
     </div>
 
-    <div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-deep/85 backdrop-blur-md p-4 overflow-y-auto"><div class="legal-glass-elevated w-full max-w-2xl rounded-2xl border border-brass/40 shadow-2xl overflow-hidden my-8"><div class="bg-navy-deep/90 text-parchment-light px-6 py-5 border-b border-brass/25 flex items-center justify-between"><div><span class="text-[10px] font-bold uppercase tracking-widest text-brass-light">Niti Mati Legal</span><h3 id="privacyModalTitle" class="font-serif text-2xl font-bold">Privacy Policy</h3></div><button type="button" onclick="closeModal('privacyModal')" aria-label="Close privacy policy" class="text-parchment-light/60 hover:text-white p-1">✕</button></div><div class="p-6 sm:p-8 space-y-4 text-xs sm:text-sm text-parchment/85 leading-relaxed"><p>Information shared through this website or WhatsApp is used only to respond to your inquiry, carry out conflict checks, and provide requested professional services.</p><p>Please do not send confidential documents until engagement is confirmed. Submitting an inquiry does not create an advocate-client or chartered accountant-client relationship.</p><p>We do not sell personal information. Information may be disclosed where required by law, court/tribunal order, or professional regulation.</p><p>For privacy questions, contact Niti Mati Legal on WhatsApp at <a class="text-brass-light underline" href="https://wa.me/918860596613" target="_blank" rel="noopener">8860596613</a>. Office: Block-D, Street No.-2, House No.-177, Nehru Vihar, Delhi-110094. Website: nitimatilegal.in</p><div class="pt-4 flex justify-end"><button type="button" onclick="closeModal('privacyModal')" class="px-6 py-2.5 rounded bg-brass text-navy-deep hover:bg-brass-light font-semibold text-xs">Close</button></div></div></div>
+    <div id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-deep/85 backdrop-blur-md p-4 overflow-y-auto"><div class="legal-glass-elevated w-full max-w-2xl rounded-2xl border border-brass/40 shadow-2xl overflow-hidden my-8"><div class="bg-navy-deep/90 text-parchment-light px-6 py-5 border-b border-brass/25 flex items-center justify-between"><div><span class="text-[10px] font-bold uppercase tracking-widest text-brass-light">Niti Mati Legal</span><h3 id="termsModalTitle" class="font-serif text-2xl font-bold">Terms of Use</h3></div><button type="button" onclick="closeModal('termsModal')" aria-label="Close terms of use" class="text-parchment-light/60 hover:text-white p-1">✕</button></div><div class="p-6 sm:p-8 space-y-4 text-xs sm:text-sm text-parchment/85 leading-relaxed"><p>This website provides general information about Niti Mati Legal in accordance with Bar Council of India Rule 36 and ICAI norms. It is not advertising or solicitation, and nothing here is legal, tax or financial advice for any specific matter.</p><p>Using this website or submitting an inquiry does not create an advocate-client or chartered accountant-client relationship. Engagement begins only after conflict checks and written confirmation from the firm.</p><p>Consultation booking is by form or WhatsApp inquiry. Where a fee applies, payment confirmation is manual by UPI / QR as communicated by the firm; please do not pay any amount unless the firm has confirmed it to you directly on WhatsApp 8860596613.</p><p>Content on this website belongs to Niti Mati Legal and may not be reproduced for commercial purposes without permission. External links (such as WhatsApp) are governed by those services' own terms.</p><p>These terms are governed by the laws of India, with jurisdiction of the courts at Delhi.</p><div class="pt-4 flex justify-end"><button type="button" onclick="closeModal('termsModal')" class="px-6 py-2.5 rounded bg-brass text-navy-deep hover:bg-brass-light font-semibold text-xs">Close</button></div></div></div>
+    <div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-deep/85 backdrop-blur-md p-4 overflow-y-auto"><div class="legal-glass-elevated w-full max-w-2xl rounded-2xl border border-brass/40 shadow-2xl overflow-hidden my-8"><div class="bg-navy-deep/90 text-parchment-light px-6 py-5 border-b border-brass/25 flex items-center justify-between"><div><span class="text-[10px] font-bold uppercase tracking-widest text-brass-light">Niti Mati Legal</span><h3 id="privacyModalTitle" class="font-serif text-2xl font-bold">Privacy Policy</h3></div><button type="button" onclick="closeModal('privacyModal')" aria-label="Close privacy policy" class="text-parchment-light/60 hover:text-white p-1">✕</button></div><div class="p-6 sm:p-8 space-y-4 text-xs sm:text-sm text-parchment/85 leading-relaxed"><p>Information shared through this website or WhatsApp is used only to respond to your inquiry, carry out conflict checks, and provide requested professional services.</p><p>Please do not send confidential documents until engagement is confirmed. Submitting an inquiry does not create an advocate-client or chartered accountant-client relationship.</p><p>This website itself does not store your form details on any server: the booking form only prepares a WhatsApp message on your device, which is sent only if you choose to send it. The site uses browser session storage only to remember that you dismissed the consultation popup and to carry an inquiry prefill between pages. Privacy-friendly Vercel Web Analytics may collect anonymous visit statistics (pages viewed, referrer, device type) without advertising cookies.</p><p>We do not sell personal information. Information may be disclosed where required by law, court/tribunal order, or professional regulation.</p><p>For privacy questions, contact Niti Mati Legal on WhatsApp at <a class="text-brass-light underline" href="https://wa.me/918860596613" target="_blank" rel="noopener">8860596613</a>. Office: Block-D, Street No.-2, House No.-177, Nehru Vihar, Delhi-110094. Website: nitimatilegal.in</p><div class="pt-4 flex justify-end"><button type="button" onclick="closeModal('privacyModal')" class="px-6 py-2.5 rounded bg-brass text-navy-deep hover:bg-brass-light font-semibold text-xs">Close</button></div></div></div>
     <script src="js/app.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

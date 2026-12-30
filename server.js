@@ -13,25 +13,35 @@ const mime = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
-  '.svg': 'image/svg+xml'
+  '.svg': 'image/svg+xml',
+  '.xml': 'application/xml; charset=UTF-8',
+  '.txt': 'text/plain; charset=UTF-8'
+};
+const securityHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()'
 };
 
 const server = http.createServer((req, res) => {
-  let reqPath = decodeURI(req.url.split('?')[0]);
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, securityHeaders); return res.end('Method Not Allowed'); }
+  let reqPath;
+  try { reqPath = decodeURI(req.url.split('?')[0]); } catch { res.writeHead(400, securityHeaders); return res.end('Bad Request'); }
   if (reqPath === '/') reqPath = '/index.html';
   let safePath = path.normalize(path.join(dir, reqPath));
   if (!safePath.startsWith(path.normalize(dir))) {
-    res.writeHead(403);
+    res.writeHead(403, securityHeaders);
     return res.end('Forbidden');
   }
 
   fs.stat(safePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
-      return res.end('File Not Found');
+      res.writeHead(404, { ...securityHeaders, 'Content-Type': 'text/html; charset=UTF-8' });
+      return fs.createReadStream(path.join(dir, '404.html')).pipe(res);
     }
     const ext = path.extname(safePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': mime[ext] || 'application/octet-stream' });
+    res.writeHead(200, { ...securityHeaders, 'Content-Type': mime[ext] || 'application/octet-stream' });
     fs.createReadStream(safePath).pipe(res);
   });
 });
