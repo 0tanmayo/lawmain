@@ -795,7 +795,7 @@ function initConsultationPopupNotice() {
 
     const consultParams = new URLSearchParams({
         mode: 'virtual',
-        brief: 'Requesting 30-Minute Online Consultation (Rs. 500)'
+        brief: 'Requesting Phone / WhatsApp Consultation'
     });
 
     popup.innerHTML = `
@@ -813,16 +813,16 @@ function initConsultationPopupNotice() {
 
             <div class="space-y-1">
                 <div class="font-serif text-xl sm:text-2xl font-bold text-parchment-light leading-snug">
-                    Rs. 500 <span class="text-brass-light font-semibold">for 30-Minute Online Consultation</span>
+                    Phone / WhatsApp <span class="text-brass-light font-semibold">Consultation — All Days 9 AM–7 PM</span>
                 </div>
                 <p class="text-[11px] sm:text-xs text-parchment/75 leading-relaxed">
-                    Preliminary virtual video conference with NML counsel, subject to conflict screening.
+                    Message Niti Mati Legal on WhatsApp at 8860596613. Booking/payment confirmation is manual by UPI / QR where applicable.
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <a href="contact.html?${consultParams.toString()}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brass hover:bg-brass-light text-navy-deep text-xs font-bold uppercase tracking-wider transition-colors shadow-brass-sm">
-                    <span>Book Online Slot</span>
+                <a href="https://wa.me/918860596613" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brass hover:bg-brass-light text-navy-deep text-xs font-bold uppercase tracking-wider transition-colors shadow-brass-sm">
+                    <span>WhatsApp Inquiry</span>
                     <span>→</span>
                 </a>
                 <button type="button" id="popupLaterBtn" class="text-[11px] font-medium text-parchment/65 hover:text-parchment-light underline underline-offset-4">

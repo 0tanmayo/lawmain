@@ -13,9 +13,9 @@ An interactive, editorial multi-page static web application and client requireme
 
 ## 🌐 Multi-Page Architecture
 1. **`index.html` — Home Overview**: Hero section with interactive cursor-tracking Scales of Justice physics, Four Pillars of Counsel, and Chamber Portal Directory.
-2. **`triage.html` — Interactive Legal Matter Triage**: 3-step diagnostic wizard calculating procedural roadmaps, statutory acts, target jurisdiction posture, and documentation checklists with direct handoff to consultation booking.
+2. **`(removed)` — Interactive Legal Matter Triage**: 3-step diagnostic wizard calculating procedural roadmaps, statutory acts, target jurisdiction posture, and documentation checklists with direct handoff to consultation booking.
 3. **`practice-areas.html` — Practice Area Explorer**: Category-filterable split-screen dashboard exploring Corporate Advisory, Civil & Commercial Litigation, Arbitration, Real Estate & RERA, Contracts & Compliance, and Family Trusts & Testamentary Law.
-4. **`readiness.html` — Litigation Readiness Score**: Interactive self-assessment calculator evaluating pre-litigation documentation preparedness (including Section 65B / BSA electronic records) with direct brief handoff.
+4. **`(removed)` — Litigation Readiness Score**: Interactive self-assessment calculator evaluating pre-litigation documentation preparedness (including Section 65B / BSA electronic records) with direct brief handoff.
 5. **`philosophy.html` — Firm Philosophy & Heritage**: Sanskrit etymology of *Niti* (नीति) and *Mati* (मति), official brand emblem showcase, and pan-India court/tribunal jurisdictions.
 6. **`engagement.html` — Engagement & Legal Perspectives**: 3-step chamber engagement protocol alongside informational Legal Perspectives statutory notes.
 7. **`contact.html` — Chambers & Consultation Desk**: Principal Delhi NCR chamber details, consultation mode selector (In-Person / Virtual), time slot picker, and conflict-acknowledged inquiry form with automatic pre-filling from diagnostic tools.
@@ -25,9 +25,9 @@ An interactive, editorial multi-page static web application and client requireme
 ## 📁 Repository Structure
 ```
 ├── index.html                                     # Home overview page
-├── triage.html                                    # Interactive Matter Triage page
+├── (removed)                                    # Interactive Matter Triage page
 ├── practice-areas.html                            # Split-screen Practice Explorer page
-├── readiness.html                                 # Pre-Litigation Readiness Score page
+├── (removed)                                 # Pre-Litigation Readiness Score page
 ├── philosophy.html                                # Philosophy, Etymology & Jurisdictions page
 ├── engagement.html                                # Engagement Protocol & Legal Perspectives page
 ├── contact.html                                   # Chambers & Appointment Desk page

@@ -42,5 +42,7 @@ test('complete services section contains the requested 25-item portfolio', () =>
     ]);
     assert.match(section, /grid-cols-1 sm:grid-cols-2/);
     assert.match(section, /We are Chartered Accountants &amp; Advocates having experience in serving clients from various industries, such as Pharmaceuticals, Retail &amp; Wholesale Trading, IT, Hospitals, Schools etc\. We provide full range services but not limited to:/);
-    assert.match(section, /We provide our services at reasonable prices\./);
+    assert.match(section, /Challan Disposed Off/);
+    assert.match(section, /<details/);
+    assert.doesNotMatch(section, /reasonable prices/);
 });
