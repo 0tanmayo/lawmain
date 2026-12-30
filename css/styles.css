@@ -1,6 +1,5 @@
-@view-transition {
-    navigation: auto;
-}
+/* No cross-document view transition: pages load cleanly without the
+   previous page crossfading over the new one. */
 
 :root {
     --bg-deep: #04060B;

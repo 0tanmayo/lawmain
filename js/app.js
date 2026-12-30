@@ -781,6 +781,11 @@ function initLegalAmbientBackground() {
 // 10. 30-SECOND ONLINE CONSULTATION POP-UP NOTIFICATION
 function initConsultationPopupNotice() {
     if (document.getElementById('consultationPopupNotice')) return;
+    // Show at most once per browser session: if it was dismissed (or timed
+    // out) on any page, do not show it again on other pages this session.
+    try {
+        if (sessionStorage.getItem('nmlConsultationPopupDismissed') === '1') return;
+    } catch (e) { /* storage unavailable: fall through and show once */ }
 
     const DURATION_MS = 30000;
     let remainingSeconds = 30;
@@ -848,6 +853,7 @@ function initConsultationPopupNotice() {
     const dismissPopup = () => {
         if (dismissed) return;
         dismissed = true;
+        try { sessionStorage.setItem('nmlConsultationPopupDismissed', '1'); } catch (e) {}
         clearInterval(intervalId);
         clearTimeout(timeoutId);
         popup.classList.add('translate-y-4', 'opacity-0');
