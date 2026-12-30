@@ -232,3 +232,52 @@ select option {
         transition: none !important;
     }
 }
+
+/* ===== UI audit polish (senior frontend pass) ===== */
+html { background-color: #04060B; scroll-padding-top: 7.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* Visible keyboard focus everywhere (many utilities remove outline) */
+:focus-visible {
+    outline: 2px solid #E7C868 !important;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+/* Skip to content */
+.skip-link {
+    position: absolute; left: 1rem; top: -4rem; z-index: 100;
+    background: #D4AF37; color: #04060B; font-weight: 700; font-size: 0.85rem;
+    padding: 0.65rem 1rem; border-radius: 0.5rem; transition: top 0.2s ease;
+}
+.skip-link:focus { top: 1rem; }
+/* Comfortable tap targets */
+button, summary { min-height: 2.5rem; }
+header nav a, #mobileMenu a, footer a { min-height: 2.5rem; }
+footer a { display: inline-flex; align-items: center; }
+summary { display: flex; align-items: center; cursor: pointer; }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+/* Prevent iOS focus zoom: form text at least 16px on small screens */
+@media (max-width: 640px) {
+    input, select, textarea { font-size: 16px !important; }
+}
+/* Small low-opacity parchment text: lift contrast on navy */
+.text-parchment\/40 { color: rgba(245, 242, 235, 0.62) !important; }
+.text-parchment\/50 { color: rgba(245, 242, 235, 0.68) !important; }
+.text-parchment\/60 { color: rgba(245, 242, 235, 0.74) !important; }
+.placeholder\:text-parchment\/40::placeholder { color: rgba(245, 242, 235, 0.55) !important; }
+/* Long words / URLs never force horizontal scroll */
+p, li, a, span, h1, h2, h3 { overflow-wrap: break-word; }
+img { max-width: 100%; height: auto; }
+/* Popup above header (z-40), below modals visually equal z-50 but later in DOM;
+   keep clear of bottom safe-area on phones */
+#consultationPopupNotice { margin-bottom: env(safe-area-inset-bottom, 0px); }

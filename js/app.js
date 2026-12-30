@@ -2,160 +2,7 @@
 // NML — Niti Mati Legal | Shared Multi-Page Interactive Controllers
 // =====================================================================
 
-// 1. MATTER TRIAGE DATA & ENGINE
-const triageData = {
-    commercial: {
-        title: "Commercial Contract Breach & Recovery Strategy",
-        statute: "Governing Act: Commercial Courts Act, 2015 & Specific Relief Act",
-        steps: [
-            "Examine contract dispute escalation & pre-institution mediation clauses (Section 12A).",
-            "Issue statutory Demand Notice stipulating 15-day cure period.",
-            "File Commercial Suit or Summary Suit (Order XXXVII CPC) with interim asset preservation petition."
-        ],
-        docs: [
-            "Executed Master Services / Supply Agreement and signed SOWs.",
-            "Uncontested Invoices, Ledger Statements & Bank Remittance proofs.",
-            "Email demand trails and default acknowledgment correspondences."
-        ]
-    },
-    arbitration: {
-        title: "Arbitration Invocation & Pre-Arbitral Injunction",
-        statute: "Governing Act: Arbitration & Conciliation Act, 1996 (as amended)",
-        steps: [
-            "Scrutinize Arbitration Agreement seat, venue, and appointing authority mechanism.",
-            "Issue Section 21 Notice of Invocation proposing independent Sole Arbitrator.",
-            "File Section 9 Petition before Commercial Court / High Court for urgent interim preservation of assets."
-        ],
-        docs: [
-            "Primary Agreement containing valid arbitration clause.",
-            "Chronology of claims with quantum calculation and interest schedules.",
-            "Prior statutory notices and written responses exchanged."
-        ]
-    },
-    property: {
-        title: "Real Estate Title Due Diligence & RERA Protection",
-        statute: "Governing Act: Transfer of Property Act, 1882 & RERA, 2016",
-        steps: [
-            "Conduct 30-year forensic Title Search at Sub-Registrar records & mutation check.",
-            "Draft comprehensive Title Due Diligence Search Report highlighting encumbrance risks.",
-            "Represent in RERA complaints for delayed possession, refund, and statutory interest."
-        ],
-        docs: [
-            "Chain of Title deeds, Patta/Khata extracts, and latest Non-Encumbrance Certificate (EC).",
-            "Allotment Letter, Builder-Buyer Agreement (BBA), and payment receipts.",
-            "Approved layout plans and municipal occupancy/completion certificates."
-        ]
-    },
-    corporate: {
-        title: "Corporate Governance & Shareholder Dispute",
-        statute: "Governing Act: Companies Act, 2013 & NCLT Rules",
-        steps: [
-            "Audit Articles of Association (AoA) for pre-emption and drag/tag-along rights.",
-            "Issue Board Requisition Notice for extraordinary general meeting scrutiny.",
-            "Prepare Section 241/242 petition before NCLT for relief against oppression and mismanagement."
-        ],
-        docs: [
-            "Shareholders' Agreement (SHA) and amended Articles of Association.",
-            "Board Meeting minutes, AGM resolutions, and statutory MCA filings.",
-            "Shareholding ledger and forensic capital audit reports."
-        ]
-    },
-    testamentary: {
-        title: "Testamentary Planning & Succession Certificates",
-        statute: "Governing Act: Indian Succession Act, 1925",
-        steps: [
-            "Verify legal validity, attestation, and mental capacity of testator.",
-            "Draft and file Petition for Grant of Probate or Letters of Administration with citation.",
-            "Facilitate structured Family Settlement Deed (FSD) for peaceful asset distribution."
-        ],
-        docs: [
-            "Original registered/unregistered Will with death certificate of testator.",
-            "Schedule of movable and immovable assets with municipal valuations.",
-            "List of legal heirs, NOC affidavits, and genealogical family tree."
-        ]
-    }
-};
-
-const stageNotes = {
-    pre_litigation: "Pre-Litigation / Statutory Notice: Focus on limitation audit, formal demand notice, and Section 12A mediation eligibility.",
-    urgent_stay: "Urgent Injunction / Interim Relief: Immediate filing posture under Order XXXIX Rules 1 & 2 CPC or Section 9 Arbitration Act.",
-    pending_suit: "Ongoing Pleadings / Trial: Prioritize written statements, admission/denial of documents, and Section 65B/BSA electronic proof.",
-    transactional: "Drafting / Due Diligence: Emphasize risk allocation, title verification, indemnity caps, and dispute-resolution clause calibration."
-};
-
-const forumNotes = {
-    highcourt: "Forum Posture: High Court Original / Writ / Commercial Division",
-    district: "Forum Posture: District & Commercial Courts",
-    arbitral: "Forum Posture: Domestic Arbitral Tribunal / Sole Arbitrator",
-    tribunal: "Forum Posture: Specialized Statutory Tribunal (NCLT / RERA / DRT)"
-};
-
-function runTriage() {
-    const catEl = document.getElementById('triageCategory');
-    if (!catEl) return;
-
-    const cat = catEl.value;
-    const stage = document.getElementById('triageStage')?.value || 'pre_litigation';
-    const forum = document.getElementById('triageForum')?.value || 'highcourt';
-    const data = triageData[cat] || triageData.commercial;
-
-    document.getElementById('triageTitle').textContent = data.title;
-    document.getElementById('triageStatuteBadge').textContent = data.statute;
-
-    const contextEl = document.getElementById('triageContextNote');
-    if (contextEl) {
-        contextEl.textContent = `${forumNotes[forum] || ''} • ${stageNotes[stage] || ''}`;
-    }
-
-    const stepsEl = document.getElementById('triageSteps');
-    stepsEl.innerHTML = '';
-    data.steps.forEach(step => {
-        const li = document.createElement('li');
-        li.className = 'flex items-start gap-2';
-        const m=document.createElement('span');m.className='text-brass font-bold';m.textContent='✓';const t=document.createElement('span');t.textContent=step;li.append(m,t);
-        stepsEl.appendChild(li);
-    });
-
-    const docsEl = document.getElementById('triageDocs');
-    docsEl.innerHTML = '';
-    data.docs.forEach(doc => {
-        const li = document.createElement('li');
-        li.className = 'flex items-start gap-2';
-        const m=document.createElement('span');m.className='text-brass-light font-bold';m.textContent='📄';const t=document.createElement('span');t.textContent=doc;li.append(m,t);
-        docsEl.appendChild(li);
-    });
-}
-
-function transferTriageToConsultation() {
-    const catEl = document.getElementById('triageCategory');
-    if (!catEl) return;
-
-    const cat = catEl.value;
-    const stageSelect = document.getElementById('triageStage');
-    const forumSelect = document.getElementById('triageForum');
-    const stageLabel = stageSelect ? stageSelect.options[stageSelect.selectedIndex].text : '';
-    const forumLabel = forumSelect ? forumSelect.options[forumSelect.selectedIndex].text : '';
-    const title = document.getElementById('triageTitle')?.textContent || '';
-
-    const practiceMap = {
-        commercial: 'litigation',
-        property: 'realestate',
-        arbitration: 'arbitration',
-        corporate: 'corporate',
-        testamentary: 'testamentary'
-    };
-    const mappedPractice = practiceMap[cat] || 'corporate';
-    const brief = `Matter Diagnostic: ${title}\nStage: ${stageLabel}\nTarget Forum: ${forumLabel}\n(Initiated via Chamber Triage Tool)`;
-
-    try {
-        sessionStorage.setItem('nml_prefill', JSON.stringify({ practice: mappedPractice, brief }));
-    } catch (_) {}
-
-    const params = new URLSearchParams({ practice: mappedPractice, brief });
-    window.location.href = `contact.html?${params.toString()}`;
-}
-
-// 2. INTERACTIVE PRACTICE EXPLORER DASHBOARD
+// 1. INTERACTIVE PRACTICE EXPLORER DASHBOARD
 const practiceData = {
     corporate: {
         group: "corporate-group",
@@ -246,6 +93,7 @@ function selectPractice(key, btnEl) {
     activePracticeKey = key;
 
     document.querySelectorAll('.practice-tab-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn === targetBtn));
         btn.classList.remove('active', 'border-brass', 'bg-[#0E172A]/85', 'shadow-brass-sm');
         btn.classList.add('border-brass/20', 'bg-[#0A111F]/65');
         const catSpan = btn.querySelector('span');
@@ -308,6 +156,7 @@ function selectPractice(key, btnEl) {
 
 function filterPracticeCategory(group, btnEl) {
     document.querySelectorAll('.practice-filter-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn === btnEl));
         btn.classList.remove('bg-brass', 'text-navy-deep', 'border-brass');
         btn.classList.add('legal-glass-subtle', 'text-parchment/80', 'border-brass/25');
     });
@@ -334,62 +183,7 @@ function filterPracticeCategory(group, btnEl) {
     }
 }
 
-// 3. DOCUMENTATION READINESS SCORE CALCULATOR
-function calculateReadiness() {
-    const checks = document.querySelectorAll('.readiness-check');
-    if (!checks.length) return;
-
-    let count = 0;
-    checks.forEach(c => { if (c.checked) count++; });
-
-    const percentage = Math.round((count / checks.length) * 100);
-    const scoreEl = document.getElementById('readinessScore');
-    if (scoreEl) scoreEl.textContent = `${percentage}%`;
-
-    const barEl = document.getElementById('readinessProgressBar');
-    if (barEl) barEl.style.width = `${percentage}%`;
-
-    const commentary = document.getElementById('readinessCommentary');
-    if (!commentary) return;
-
-    if (percentage === 0) {
-        commentary.textContent = "Select the items you have ready above to see your initial legal readiness status.";
-    } else if (percentage <= 33) {
-        commentary.textContent = "Preliminary Stage: Important statutory documents missing. Recommended: Conduct preliminary file discovery before issuing formal notices.";
-    } else if (percentage <= 67) {
-        commentary.textContent = "Substantial Standing: Core agreements ready. Needs electronic evidence validation (Sec 65B / BSA) and interest chronology.";
-    } else {
-        commentary.textContent = "High Preparedness: Documentation is ripe for legal notice or court institution. Chambers can prepare pleadings promptly.";
-    }
-}
-
-function transferReadinessToConsultation() {
-    const checks = document.querySelectorAll('.readiness-check');
-    const readyItems = [];
-    const missingItems = [];
-
-    checks.forEach(c => {
-        const labelText = c.closest('label')?.querySelector('span')?.textContent?.trim() || '';
-        if (c.checked) readyItems.push(labelText);
-        else missingItems.push(labelText);
-    });
-
-    const pct = checks.length ? Math.round((readyItems.length / checks.length) * 100) : 0;
-    const brief = [
-        `Pre-Litigation Readiness Self-Assessment: ${pct}% (${readyItems.length}/${checks.length} items ready)`,
-        readyItems.length ? `Available: ${readyItems.join('; ')}` : 'Available: None selected yet',
-        missingItems.length ? `Pending Vetting: ${missingItems.join('; ')}` : 'All standard checklist documents ready.'
-    ].join('\n');
-
-    try {
-        sessionStorage.setItem('nml_prefill', JSON.stringify({ practice: 'litigation', brief }));
-    } catch (_) {}
-
-    const params = new URLSearchParams({ practice: 'litigation', brief });
-    window.location.href = `contact.html?${params.toString()}`;
-}
-
-// 4. INTERACTIVE SCALES OF JUSTICE TILT PHYSICS
+// 2. INTERACTIVE SCALES OF JUSTICE TILT PHYSICS
 function initScalesPhysics() {
     const scalesBox = document.getElementById('interactiveScalesBox');
     const beamGroup = document.getElementById('dynamicBeamGroup');
@@ -428,6 +222,7 @@ let chosenMode = "In-Person at Chambers";
 
 function selectSlot(btn, slotText) {
     document.querySelectorAll('.slot-btn').forEach(b => {
+        b.setAttribute('aria-pressed', String(b === btn));
         b.classList.remove('active', 'border-brass', 'bg-brass', 'text-navy-deep');
         b.classList.add('border-brass/25', 'text-parchment/85');
     });
@@ -438,6 +233,7 @@ function selectSlot(btn, slotText) {
 
 function selectConsultMode(btn, modeText) {
     document.querySelectorAll('.mode-btn').forEach(b => {
+        b.setAttribute('aria-pressed', String(b === btn));
         b.classList.remove('active', 'border-brass', 'bg-brass', 'text-navy-deep');
         b.classList.add('border-brass/25', 'text-parchment/85');
     });
@@ -495,12 +291,18 @@ function handleFormSubmit(e) {
     if (!success) return;
     const phoneEl = document.getElementById('formPhone');
     const digits = (phoneEl?.value || '').replace(/\D/g, '');
+    const phoneError = document.getElementById('formPhoneError');
     if (digits.length < 10 || digits.length > 13) {
-        phoneEl?.setCustomValidity('Please enter a valid phone number.');
-        phoneEl?.reportValidity();
-        phoneEl?.setCustomValidity('');
+        if (phoneError) {
+            phoneError.textContent = 'Please enter a valid phone / WhatsApp number (10 digits).';
+            phoneError.classList.remove('hidden');
+        }
+        phoneEl?.setAttribute('aria-invalid', 'true');
+        phoneEl?.focus();
         return;
     }
+    if (phoneError) phoneError.classList.add('hidden');
+    phoneEl?.removeAttribute('aria-invalid');
     formSubmitting = true;
     setTimeout(() => { formSubmitting = false; }, 3000);
     const name = (document.getElementById('formName')?.value?.trim() || 'Client').slice(0, 80);
@@ -619,6 +421,16 @@ function closeModal(id) {
     }
 }
 
+function closeMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('mobileMenuBtn');
+    if (!menu || menu.classList.contains('hidden')) return;
+    menu.classList.add('hidden');
+    document.getElementById('menuIconOpen')?.classList.remove('hidden');
+    document.getElementById('menuIconClose')?.classList.add('hidden');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
 function toggleMobileMenu() {
     const menu = document.getElementById('mobileMenu');
     const btn = document.getElementById('mobileMenuBtn');
@@ -640,7 +452,22 @@ window.addEventListener('click', (e) => {
 });
 
 window.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+        const open = ['bciModal', 'consultModal', 'perspectiveModal', 'privacyModal', 'termsModal']
+            .map(id => document.getElementById(id))
+            .find(m => m && !m.classList.contains('hidden'));
+        if (open) {
+            const focusables = open.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])');
+            if (focusables.length) {
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        }
+    }
     if (e.key === 'Escape') {
+        closeMobileMenu();
         ['bciModal', 'consultModal', 'perspectiveModal', 'privacyModal', 'termsModal'].forEach(id => {
             const m = document.getElementById(id);
             if (m && !m.classList.contains('hidden')) closeModal(id);
@@ -901,13 +728,14 @@ function initConsultationPopupNotice() {
 
 // 11. PAGE INITIALIZATION
 window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('#mobileMenu a').forEach(a =>
+        a.addEventListener('click', closeMobileMenu));
+    document.querySelectorAll('.practice-tab-btn, .practice-filter-btn, .slot-btn, .mode-btn')
+        .forEach(b => { if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', String(b.classList.contains('active'))); });
     initLegalAmbientBackground();
     initScalesPhysics();
     initConsultationPopupNotice();
 
-    if (document.getElementById('triageCategory')) {
-        runTriage();
-    }
 
     if (document.querySelector('.practice-tab-btn')) {
         const params = new URLSearchParams(window.location.search);
@@ -916,9 +744,6 @@ window.addEventListener('DOMContentLoaded', () => {
         selectPractice(initialKey);
     }
 
-    if (document.querySelector('.readiness-check')) {
-        calculateReadiness();
-    }
 
     if (document.getElementById('contactForm')) {
         prefillConsultationForm();
